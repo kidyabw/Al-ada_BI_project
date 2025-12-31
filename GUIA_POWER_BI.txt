@@ -1,0 +1,302 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                                                                    ║
+║          GUIA DE CONEXÃO POWER BI - ALCADA BI DATA WAREHOUSE      ║
+║                                                                    ║
+╚════════════════════════════════════════════════════════════════════╝
+
+1. ABRIR POWER BI DESKTOP
+═══════════════════════════════════════════════════════════════════════
+
+✓ Iniciar Power BI Desktop
+✓ Clicar em "Get Data"
+✓ Procurar por "MySQL Database"
+✓ Clicar em "MySQL Database"
+
+2. INSERIR CREDENCIAIS DE CONEXAO
+═══════════════════════════════════════════════════════════════════════
+
+Server:        localhost
+Port:          3306
+Database:      alcada_dw
+
+Clique em "OK"
+
+3. AUTENTICACAO
+═══════════════════════════════════════════════════════════════════════
+
+Username:      root
+Password:      dede2420++//
+Clique em "Connect"
+
+4. SELECIONAR TABELAS E VIEWS
+═══════════════════════════════════════════════════════════════════════
+
+Marque as seguintes tabelas/views:
+
+DIMENSOES PRINCIPAIS:
+  ☑ dim_cliente           (Clientes - Núcleo central)
+  ☑ dim_tempo             (Data/Hora)
+  ☑ dim_regiao            (Geográfica)
+  ☑ dim_loja              (Retail)
+  ☑ dim_produto           (Retail)
+  
+FATOS PRINCIPAIS:
+  ☑ fato_vendas           (Transações Retail)
+  ☑ fato_transacoes_bancarias  (Bancário)
+  ☑ fato_consultas_saude  (Saúde)
+  ☑ fato_inscricoes_educacao   (Educação)
+  ☑ fato_entregas_logistica    (Logística)
+  ☑ fato_consumo_telecom  (Telecom)
+
+VIEWS ANALITICAS (USAR COMO FONTE DE DADOS):
+  ☑ vw_resumo_clientes
+  ☑ vw_performance_regiao
+  ☑ vw_analise_fraude
+  ☑ vw_analise_rfm
+  ☑ vw_analise_saude
+  ☑ vw_analise_educacao
+  ☑ vw_analise_logistica
+  ☑ vw_analise_telecom
+
+Clique em "Load"
+
+5. CRIAR RELACIONAMENTOS NO MODELO
+═══════════════════════════════════════════════════════════════════════
+
+Após carregar, vá para "Model" e crie os seguintes relacionamentos:
+
+RETAIL:
+  fato_vendas (cliente_id) → dim_cliente (cliente_id)
+  fato_vendas (produto_id) → dim_produto (produto_id)
+  fato_vendas (loja_id) → dim_loja (loja_id)
+  fato_vendas (tempo_id) → dim_tempo (tempo_id)
+
+BANCARIO:
+  fato_transacoes_bancarias (cliente_id) → dim_cliente (cliente_id)
+  fato_transacoes_bancarias (tempo_id) → dim_tempo (tempo_id)
+
+SAUDE:
+  fato_consultas_saude (cliente_id) → dim_cliente (cliente_id)
+  fato_consultas_saude (tempo_id) → dim_tempo (tempo_id)
+
+EDUCACAO:
+  fato_inscricoes_educacao (cliente_id) → dim_cliente (cliente_id)
+  fato_inscricoes_educacao (tempo_id) → dim_tempo (tempo_id)
+
+LOGISTICA:
+  fato_entregas_logistica (cliente_id) → dim_cliente (cliente_id)
+  fato_entregas_logistica (tempo_id) → dim_tempo (tempo_id)
+
+TELECOM:
+  fato_consumo_telecom (cliente_id) → dim_cliente (cliente_id)
+  fato_consumo_telecom (tempo_id) → dim_tempo (tempo_id)
+
+6. CRIAR MEDIDAS DAX BASICAS
+═══════════════════════════════════════════════════════════════════════
+
+No painel "Data", clique em "New Measure" e crie:
+
+VENDAS RETAIL:
+  Total Vendas = SUM(fato_vendas[valor_liquido])
+  Quantidade Vendida = SUM(fato_vendas[quantidade])
+  Ticket Medio = AVERAGE(fato_vendas[valor_liquido])
+  Margem Bruta = SUM(fato_vendas[margem_bruta])
+
+CLIENTES:
+  Total Clientes = DISTINCTCOUNT(dim_cliente[cliente_id])
+  Clientes Ativos = CALCULATE(DISTINCTCOUNT(dim_cliente[cliente_id]), 
+                               dim_cliente[status_cliente]="ATIVO")
+  Churn Risk Alto = CALCULATE(DISTINCTCOUNT(dim_cliente[cliente_id]),
+                              dim_cliente[churn_risk_score]>=70)
+
+SAUDE:
+  Total Consultas = COUNTA(fato_consultas_saude[consulta_id])
+  Pacientes Unicos = DISTINCTCOUNT(fato_consultas_saude[cliente_id])
+  Receita Saude = SUM(fato_consultas_saude[valor_pago])
+
+EDUCACAO:
+  Total Inscricoes = COUNTA(fato_inscricoes_educacao[inscricao_id])
+  Taxa Conclusao = DIVIDE(
+    CALCULATE(COUNTA(fato_inscricoes_educacao[inscricao_id]),
+              fato_inscricoes_educacao[concluido]=1),
+    COUNTA(fato_inscricoes_educacao[inscricao_id])
+  )
+
+LOGISTICA:
+  Total Entregas = COUNTA(fato_entregas_logistica[entrega_id])
+  Entregas No Prazo = CALCULATE(COUNTA(fato_entregas_logistica[entrega_id]),
+                                 fato_entregas_logistica[entrega_atrasada]=0)
+  Taxa Atraso = 1 - DIVIDE([Entregas No Prazo], [Total Entregas])
+
+TELECOM:
+  Receita Telecom = SUM(fato_consumo_telecom[receita_mensal])
+  Churn Risk = CALCULATE(DISTINCTCOUNT(fato_consumo_telecom[cliente_id]),
+                         fato_consumo_telecom[propensao_churn_score]>0.7)
+
+7. CRIAR PRIMEIRA PAGINA - VISAO GERAL
+═══════════════════════════════════════════════════════════════════════
+
+Componentes sugeridos:
+
+KPI Cards (Topo):
+  ├─ Total de Clientes (vw_resumo_clientes)
+  ├─ Receita Total (fato_vendas)
+  ├─ Total de Transacoes
+  └─ Taxa de Churn
+
+Graficos:
+  ├─ Receita por Regiao (Mapa)
+  ├─ Vendas por Periodo (Linha)
+  ├─ Segmentacao RFM (Pizza)
+  └─ Performance por Loja (Barra)
+
+8. CRIAR PAGINA - ANALISE DE FRAUDE
+═══════════════════════════════════════════════════════════════════════
+
+Componentes:
+
+Metricas:
+  ├─ Total de Transacoes Suspeitas (vw_analise_fraude)
+  ├─ Fraudes Confirmadas
+  ├─ Score de Risco Medio
+  └─ Transacoes Internacionais
+
+Visualizacoes:
+  ├─ Top 10 Clientes com Maior Risco
+  ├─ Fraudes por Tipo de Transacao
+  ├─ Evolucao de Fraudes no Tempo
+  └─ Bancos com Maior Incidencia
+
+9. CRIAR PAGINA - ANALISE RFM
+═══════════════════════════════════════════════════════════════════════
+
+Componentes:
+
+Tabela: vw_analise_rfm
+  ├─ Segmento RFM
+  ├─ Total de Clientes
+  ├─ Lifetime Value Medio
+  ├─ Risco de Churn
+  └─ Receita Total
+
+Graficos:
+  ├─ Distribuicao por Segmento (Dona)
+  ├─ LTV vs Risco de Churn (Bolha)
+  └─ Receita por Segmento (Barra)
+
+10. CRIAR PAGINA - SAUDE
+═══════════════════════════════════════════════════════════════════════
+
+Componentes:
+
+KPI:
+  ├─ Total de Consultas
+  ├─ Pacientes Unicos
+  ├─ Receita de Saude
+  └─ Satisfacao Media
+
+Visualizacoes:
+  ├─ Top Medicos por Consultas
+  ├─ Especialidades Mais Buscadas
+  ├─ Taxa de Reincidencia por Tipo
+  └─ Receita por Especialidade
+
+11. CRIAR PAGINA - EDUCACAO
+═══════════════════════════════════════════════════════════════════════
+
+Componentes:
+
+KPI:
+  ├─ Total de Inscricoes
+  ├─ Taxa de Conclusao
+  ├─ Alunos Unicos
+  └─ Receita de Cursos
+
+Visualizacoes:
+  ├─ Cursos com Melhor Taxa de Conclusao
+  ├─ Distribuicao por Nivel de Dificuldade
+  ├─ Ranking de Instrutores
+  └─ Receita por Categoria de Curso
+
+12. CRIAR PAGINA - LOGISTICA
+═══════════════════════════════════════════════════════════════════════
+
+Componentes:
+
+KPI:
+  ├─ Total de Entregas
+  ├─ Taxa de Atraso
+  ├─ Distancia Media
+  └─ Custo Total
+
+Visualizacoes:
+  ├─ Performance por Motorista
+  ├─ Entregas vs SLA
+  ├─ Consumo de Combustivel Medio
+  └─ Avaliacao de Motoristas
+
+13. CRIAR PAGINA - TELECOM
+═══════════════════════════════════════════════════════════════════════
+
+Componentes:
+
+KPI:
+  ├─ Receita Telecom
+  ├─ Churn Risk Alto
+  ├─ Clientes Ativos
+  └─ Consumo Medio
+
+Visualizacoes:
+  ├─ Distribuicao por Tipo de Plano
+  ├─ Propensao de Churn (Scatter)
+  ├─ Consumo por Periodo
+  └─ Receita vs Churn
+
+14. CONFIGURAR SLICERS
+═══════════════════════════════════════════════════════════════════════
+
+Adicione em todas as paginas:
+
+  ✓ Data Range (dim_tempo)
+  ✓ Regiao (dim_regiao)
+  ✓ Status do Cliente (dim_cliente)
+  ✓ Segmento RFM (dim_cliente)
+
+15. PUBLICAR NO POWER BI SERVICE
+═══════════════════════════════════════════════════════════════════════
+
+  ✓ File > Publish
+  ✓ Selecione seu workspace
+  ✓ Configure refresh schedule
+  ✓ Compartilhe com stakeholders
+
+═══════════════════════════════════════════════════════════════════════
+
+DICAS IMPORTANTES:
+
+• Sempre use as VIEWS para análises (não as tabelas raw)
+• Crie relacionamentos 1:N do mais fino para o mais grosso
+• Use dim_tempo para qualquer análise temporal
+• Implemente Row Level Security (RLS) para dados sensíveis
+• Configure refresh incremental para grandes volumes
+• Teste com uma pequena amostra antes de full refresh
+
+═══════════════════════════════════════════════════════════════════════
+
+RESOURCES ADICIONAIS:
+
+Documentacao:
+→ 04_powerbi/ESPECIFICACAO_DASHBOARDS_DAX.txt
+→ 04_powerbi/02_CRIAR_DASHBOARDS_PASSO_A_PASSO.md
+→ 04_power_bi/01_MEDIDAS_DAX_PRONTAS.md
+
+Esquema do Banco:
+→ 05_documentacao/DIAGRAMA_ER.txt
+→ 05_documentacao/DOCUMENTACAO_TECNICA.md
+
+═══════════════════════════════════════════════════════════════════════
+
+Banco de dados pronto!
+Próximo passo: Seguir este guia passo a passo no Power BI Desktop
+
+═══════════════════════════════════════════════════════════════════════

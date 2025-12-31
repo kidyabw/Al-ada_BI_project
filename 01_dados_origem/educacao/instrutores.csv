@@ -1,0 +1,81 @@
+id_instrutor,nome,email,telefone,especializacao,anos_experiencia,salario_mensal
+INS_001,Matilde-Carminho Sousa,paulocoelho@example.org,351920707955,Idiomas,3,2215.0888129924933
+INS_002,Mélanie Amorim,fpires@example.com,351256465340,Contabilidade,16,2258.940073574579
+INS_003,Sebastião Valente,mia93@example.org,962985042,Idiomas,8,2023.5066068895294
+INS_004,Martim Moreira,mhenriques@example.com,351916252242,Idiomas,6,3046.8291827582225
+INS_005,Mateus de Neves,pbatista@example.org,925009777,Design,2,1513.2103406878623
+INS_006,Camila-Helena Pereira,dvalente@example.com,351915740708,Design,7,3009.9255939845434
+INS_007,Isabela Esteves,xamorim@example.org,+351969338315,Design,17,2890.057597249037
+INS_008,Matilde Matos,simoesluna@example.com,351916643615,Idiomas,3,3258.4641140185527
+INS_009,Marco Oliveira,cguerreiro@example.com,351928703162,Idiomas,19,4372.549061918839
+INS_010,Fernando Vaz,ssousa@example.com,912094188,Programação,14,1814.891672574092
+INS_011,Camila Figueiredo-Valente,eduardacoelho@example.net,925666957,Programação,23,1835.3524947023275
+INS_012,Márcio Gonçalves,imelo@example.com,935923691,Programação,20,4588.270157194003
+INS_013,Andreia Maia,pintoemma@example.net,351277996196,Programação,14,4924.6052792371975
+INS_014,Ivan Matos,teresacastro@example.org,351938728348,Gestão,12,2709.9192948857635
+INS_015,Iara Nogueira,leonorcruz@example.org,351928115369,Programação,15,3691.2923624356063
+INS_016,William Monteiro,violetafernandes@example.net,+351964432394,Marketing,11,4392.40009028114
+INS_017,Bárbara Martins,rafael81@example.net,+351961975186,Programação,24,4384.060697882934
+INS_018,Íris Antunes,frederico03@example.net,351920008975,Design,20,4443.3055007823805
+INS_019,Eduarda Andrade,leticiacardoso@example.org,+351926692099,Idiomas,5,2205.5227749431406
+INS_020,Benjamim de Ribeiro,freitasisabela@example.org,919183346,Programação,22,1992.0241399100269
+INS_021,António Moura,pilarcampos@example.org,914236108,Idiomas,3,2669.79678854941
+INS_022,Frederico Correia,violeta33@example.net,351916988955,Design,8,4360.896945226192
+INS_023,Lúcia Lourenço-Lourenço,amiranda@example.com,+351938789316,Programação,13,1869.2110327830478
+INS_024,Eduarda Silva,andre83@example.com,924885931,Gestão,3,4405.478871213854
+INS_025,Salvador Martins-Maia,leticia39@example.com,351917319987,Contabilidade,11,2031.6969406246917
+INS_026,Sandro Esteves,htorres@example.net,921889661,Gestão,24,4216.398441043454
+INS_027,David Araújo,jmoreira@example.com,935455575,Design,18,2444.1099898625976
+INS_028,Marco Alves,catarinamoura@example.org,351968174172,Marketing,21,2062.7098041256722
+INS_029,Nelson Ribeiro,vvaz@example.org,+351968397017,Gestão,21,2939.5135767075426
+INS_030,Miguel Branco,noahdomingues@example.com,351932112369,Design,14,1845.7367466660164
+INS_031,Luciana Lopes,mafalda22@example.net,351925006353,Contabilidade,3,1876.3977635060603
+INS_032,Carolina Gonçalves,imatos@example.net,962274976,Marketing,23,3772.2028198252574
+INS_033,João Branco,matildemonteiro@example.org,351917919207,Design,18,2123.7029718259782
+INS_034,Rui Henriques,clara46@example.com,351922885691,Programação,20,1776.1602121201308
+INS_035,Madalena Gonçalves,marta98@example.net,+351928055619,Contabilidade,23,4175.427271031442
+INS_036,Pilar Pacheco,ribeirotome@example.net,351919394266,Marketing,10,4120.169965950556
+INS_037,Constança da Pereira,fernandosantos@example.com,910270142,Gestão,7,2828.0614211133234
+INS_038,Alícia Fonseca,srodrigues@example.com,+351961852085,Contabilidade,5,4848.501787733448
+INS_039,Mariana da Paiva,victoriareis@example.org,351236907273,Design,21,3582.3727698094863
+INS_040,Nelson Magalhães,uteixeira@example.com,351931512516,Design,3,3518.87429454277
+INS_041,Salomé Nogueira,gasparalice@example.org,351926784570,Programação,5,1907.4152665133724
+INS_042,Samuel Costa,alexandre04@example.net,351911592231,Contabilidade,4,4775.638953440477
+INS_043,Rodrigo Guerreiro,elourenco@example.org,351914565094,Marketing,11,3893.7925376514677
+INS_044,Benjamim Castro,etorres@example.org,965734286,Contabilidade,24,1590.3407948000993
+INS_045,Gil Borges,pinhoiara@example.com,351927713183,Programação,12,3792.233224592503
+INS_046,Letícia Freitas,araujobrian@example.com,926244530,Marketing,10,4747.133633627638
+INS_047,Melissa Leal,magalhaesbryan@example.com,351929126409,Contabilidade,2,4742.719039113435
+INS_048,Sandro Alves-Pinheiro,jesusbryan@example.org,351935161809,Contabilidade,16,4168.74955173152
+INS_049,Isaac Vaz,biancatorres@example.net,351200101945,Programação,19,3274.9049548505336
+INS_050,Carlos Gaspar-Miranda,lpinheiro@example.com,351208417324,Programação,3,2513.843960804227
+INS_051,Emanuel Domingues,duarte18@example.net,351937140115,Design,19,3678.230600331725
+INS_052,Constança Correia,emanuel34@example.net,351916869214,Idiomas,18,2032.8584832435693
+INS_053,Fábio do Matias,lisandrocosta@example.org,351270140402,Design,6,4064.6569339081266
+INS_054,Clara-Débora Moreira,sneves@example.org,351932546959,Contabilidade,17,2576.0367303536523
+INS_055,Letícia Marques,gcarvalho@example.com,244604701,Idiomas,2,1750.1278975234402
+INS_056,Ricardo Figueiredo,nascimentocarlos@example.com,351966859022,Idiomas,5,3810.400286938895
+INS_057,Miriam Sousa,oliveirajulia@example.com,351963415401,Marketing,21,1604.5822256947063
+INS_058,Ângelo Martins-Batista,eduarda08@example.com,351928007629,Marketing,10,3483.140221961719
+INS_059,Nádia Lopes,aleite@example.com,351918074577,Design,9,2553.4452606828463
+INS_060,Ivan Ribeiro,emilia22@example.org,962629175,Contabilidade,22,4482.247321528914
+INS_061,Kelly Martins,fabio47@example.org,351931898270,Gestão,24,3712.43280169485
+INS_062,Mariana-Eva Nunes,patriciaguerreiro@example.org,351918024385,Gestão,22,1762.5916371865271
+INS_063,Tomé Vaz,freitaslorena@example.org,351961757399,Contabilidade,24,2740.228400749581
+INS_064,Ariana Antunes,uloureiro@example.com,351920879145,Gestão,18,4951.960560895677
+INS_065,Joaquim Rodrigues,luisa30@example.org,351939397632,Marketing,5,2363.646519192228
+INS_066,Teresa Jesus-Pinto,teresa80@example.org,351921431088,Marketing,14,4658.843035400544
+INS_067,Vasco Marques,ruibatista@example.com,351936658794,Contabilidade,4,3902.6367083376585
+INS_068,Teresa Barbosa,garciahugo@example.net,921101559,Gestão,3,1760.0988913063354
+INS_069,Kelly Martins-Fernandes,denis39@example.com,351968257306,Contabilidade,12,2699.7426248774277
+INS_070,Benjamim Barros,williammiranda@example.org,351926851082,Design,21,3624.8979483229427
+INS_071,Madalena Castro,williamcunha@example.net,+351913428057,Contabilidade,16,3941.0512019645084
+INS_072,Lourenço Miranda,wgoncalves@example.com,+351249722367,Gestão,4,2872.8256896228036
+INS_073,Constança Paiva,abreuerica@example.net,351928165758,Idiomas,5,1502.0998446049125
+INS_074,Ivo de Rocha,mirandaflor@example.org,351933763066,Contabilidade,13,1685.4643162883867
+INS_075,Catarina Machado,wrocha@example.net,351938648991,Programação,24,1560.0399537225364
+INS_076,Vasco Brito,yasmin38@example.com,351280047499,Marketing,21,4165.894709326456
+INS_077,André Branco,rafael86@example.org,910630206,Gestão,19,4083.20537961805
+INS_078,Andreia Nunes-Lopes,kelly45@example.org,351915004156,Design,15,2073.8237876976946
+INS_079,Beatriz Macedo,costaisabela@example.net,351960230844,Contabilidade,4,3800.9878307731665
+INS_080,Joana Vieira,florpinheiro@example.com,928269837,Idiomas,21,2916.579738427656

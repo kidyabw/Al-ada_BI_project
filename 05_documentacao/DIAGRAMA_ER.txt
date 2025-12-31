@@ -1,0 +1,289 @@
+/* ================================================================
+   DIAGRAMA ENTIDADE-RELACIONAMENTO (ER)
+   DATA WAREHOUSE - GRUPO ALÇADA
+   Modelo Estrela com 12 Dimensões e 6 Fatos
+   ================================================================ */
+
+DIAGRAMA ER - MODELO ESTRELA
+=============================
+
+                           ┌─────────────────────┐
+                           │   dim_TEMPO         │
+                           ├─────────────────────┤
+                           │ PK: id_tempo (INT)  │
+                           │    data (DATE)      │
+                           │    ano, mês, dia    │
+                           │    trimestre, etc   │
+                           └─────────────────────┘
+                                    │
+                    ┌───────────────┼───────────────┐
+                    │               │               │
+                    ▼               ▼               ▼
+        ┌─────────────────┐  ┌─────────────────┐  ┌──────────────────┐
+        │  FATO_VENDAS    │  │FATO_TRANSACOES  │  │FATO_CONSULTAS    │
+        ├─────────────────┤  │BANCARIAS        │  │SAUDE             │
+        │PK: id_fato...   │  ├─────────────────┤  ├──────────────────┤
+        │FK: id_tempo     │  │PK: id_fato...   │  │PK: id_fato...    │
+        │FK: id_cliente   │  │FK: id_tempo     │  │FK: id_tempo      │
+        │FK: id_produto   │  │FK: id_cliente   │  │FK: id_cliente    │
+        │FK: id_loja      │  │FK: id_conta     │  │FK: id_medico     │
+        │FK: id_regiao    │  │valor_transacao  │  │tempo_espera_min  │
+        │quantidade       │  │tipo_transacao   │  │valor_consulta    │
+        │margem_bruta     │  │score_fraude     │  │reincidencia      │
+        │ticket_medio     │  │eh_suspeita      │  │diagnostico       │
+        └─────────────────┘  └─────────────────┘  └──────────────────┘
+               ▲                      ▲                     ▲
+               │                      │                     │
+        ┌──────┴──────┐        ┌──────┴──────┐        ┌─────┴──────┐
+        │             │        │             │        │            │
+        │             │        │             │        │            │
+        ▼             ▼        ▼             ▼        ▼            ▼
+     ┌────────────┐ ┌───────────────┐ ┌──────────────┐ ┌─────────────────┐
+     │ dim_LOJA   │ │ dim_CLIENTE   │ │ dim_CONTA_   │ │ dim_MEDICO      │
+     │(Retail)    │ │(Master Data)  │ │ BANCARIA     │ │(Saúde)          │
+     ├────────────┤ ├───────────────┤ ├──────────────┤ ├─────────────────┤
+     │id_loja     │ │id_cliente_uni │ │id_conta      │ │id_medico        │
+     │nome_loja   │ │id_retail      │ │tipo_conta    │ │nome_medico      │
+     │cidade      │ │id_banco       │ │agencia       │ │especialidade    │
+     │regiao (FK) │ │id_paciente    │ │status        │ │crm              │
+     │gerente     │ │id_aluno       │ │data_abertura │ │unidade_saude    │
+     │data_abertu │ │id_cliente_tel │ │              │ │                 │
+     └────────────┘ │nome           │ └──────────────┘ └─────────────────┘
+                    │email          │
+                    │telefone       │      ┌──────────────────┐
+                    │data_nascimen  │      │ dim_PRODUTO      │
+                    │genero         │      │(Retail)          │
+                    │regiao         │      ├──────────────────┤
+                    │primeira_inter │      │id_produto        │
+                    │ultima_interat │      │nome_produto      │
+                    └───────────────┘      │categoria         │
+                                           │preco_custo       │
+                    ┌───────────────┐      │preco_venda       │
+                    │ dim_REGIAO    │      │margem_bruta      │
+                    ├───────────────┤      └──────────────────┘
+                    │id_regiao (PK) │
+                    │nome_regiao    │
+                    │pais           │
+                    └───────────────┘
+
+        ┌─────────────────────────┐
+        │FATO_INSCRICOES_EDUCACAO │
+        ├─────────────────────────┤
+        │PK: id_fato...           │
+        │FK: id_tempo             │
+        │FK: id_cliente           │
+        │FK: id_instrutor         │
+        │nome_curso               │
+        │preco_curso              │
+        │taxa_conclusao           │
+        │nota_final               │
+        │avaliacao_instrutor      │
+        └─────────────────────────┘
+                    ▲
+                    │
+            ┌───────┴────────┐
+            │                │
+            ▼                ▼
+    ┌──────────────┐  ┌────────────────┐
+    │ dim_INSTRUTOR│  │ dim_CLIENTE    │
+    │(Educação)    │  │ (ref. acima)   │
+    ├──────────────┤  └────────────────┘
+    │id_instrutor  │
+    │nome_instrutor│
+    │especializacao│
+    │anos_experiencia
+    │avaliacao_media
+    └──────────────┘
+
+        ┌──────────────────────────┐
+        │FATO_ENTREGAS_LOGISTICA   │
+        ├──────────────────────────┤
+        │PK: id_fato...            │
+        │FK: id_tempo              │
+        │FK: id_motorista          │
+        │FK: id_veiculo            │
+        │data_entrega_prevista     │
+        │data_entrega_real         │
+        │dias_atraso               │
+        │eh_atrasada               │
+        │peso_kg                   │
+        │distancia_km              │
+        │valor_frete               │
+        │kpi_eficiencia_motorista  │
+        └──────────────────────────┘
+                    ▲
+                    │
+            ┌───────┴───────┐
+            │               │
+            ▼               ▼
+    ┌──────────────────┐  ┌─────────────────┐
+    │ dim_MOTORISTA    │  │ dim_VEICULO     │
+    │(Logística)       │  │(Logística)      │
+    ├──────────────────┤  ├─────────────────┤
+    │id_motorista      │  │id_veiculo       │
+    │nome_motorista    │  │tipo_veiculo     │
+    │carteira_conducao │  │matricula        │
+    │telefone          │  │capacidade_kg    │
+    │data_admissao     │  │data_aquisicao   │
+    │status_motorista  │  │status_veiculo   │
+    │eficiencia_%      │  └─────────────────┘
+    └──────────────────┘
+
+        ┌──────────────────────────┐
+        │FATO_CONSUMO_TELECOM      │
+        ├──────────────────────────┤
+        │PK: id_fato...            │
+        │FK: id_tempo              │
+        │FK: id_cliente            │
+        │FK: id_plano              │
+        │duracao_chamadas_minutos  │
+        │gb_consumido              │
+        │gb_excesso                │
+        │valor_chamadas            │
+        │valor_dados               │
+        │valor_total               │
+        │propensao_churn           │
+        │rentabilidade_cliente     │
+        └──────────────────────────┘
+                    ▲
+                    │
+                    ▼
+        ┌────────────────────┐
+        │ dim_PLANO_TELECOM  │
+        │(Telecom)           │
+        ├────────────────────┤
+        │id_plano            │
+        │nome_plano          │
+        │tipo_plano          │
+        │minutos_incluidos   │
+        │gb_incluidos        │
+        │preco_mensal        │
+        │rentabilidade_%     │
+        └────────────────────┘
+
+
+RESUMO DE RELACIONAMENTOS
+==========================
+
+DIMENSÕES (11):
+1. dim_tempo          - Calendário (2020-2025)
+2. dim_cliente        - Master Data unificado
+3. dim_produto        - Produtos Retail
+4. dim_loja           - Lojas Retail
+5. dim_regiao         - Regiões geográficas
+6. dim_conta_bancaria - Contas bancárias
+7. dim_medico         - Profissionais saúde
+8. dim_instrutor      - Educadores
+9. dim_veiculo        - Frota logística
+10. dim_motorista     - Motoristas
+11. dim_plano_telecom - Planos de telecom
+
+FATOS (6):
+1. fato_vendas                   - Transações Retail
+2. fato_transacoes_bancarias     - Movimentações Banco
+3. fato_consultas_saude          - Atendimentos Saúde
+4. fato_inscricoes_educacao      - Matrículas Educação
+5. fato_entregas_logistica       - Transportes Logística
+6. fato_consumo_telecom          - Serviços Telecom
+
+RELACIONAMENTOS (Chaves Estrangeiras):
+fato_vendas:
+  - FK: id_tempo → dim_tempo.id_tempo
+  - FK: id_cliente_unificado → dim_cliente.id_cliente_unificado
+  - FK: id_produto → dim_produto.id_produto
+  - FK: id_loja → dim_loja.id_loja
+  - FK: id_regiao → dim_regiao.id_regiao
+
+fato_transacoes_bancarias:
+  - FK: id_tempo → dim_tempo.id_tempo
+  - FK: id_cliente_unificado → dim_cliente.id_cliente_unificado
+  - FK: id_conta → dim_conta_bancaria.id_conta
+
+fato_consultas_saude:
+  - FK: id_tempo → dim_tempo.id_tempo
+  - FK: id_cliente_unificado → dim_cliente.id_cliente_unificado
+  - FK: id_medico → dim_medico.id_medico
+
+fato_inscricoes_educacao:
+  - FK: id_tempo → dim_tempo.id_tempo
+  - FK: id_cliente_unificado → dim_cliente.id_cliente_unificado
+  - FK: id_instrutor → dim_instrutor.id_instrutor
+
+fato_entregas_logistica:
+  - FK: id_tempo → dim_tempo.id_tempo
+  - FK: id_motorista → dim_motorista.id_motorista
+  - FK: id_veiculo → dim_veiculo.id_veiculo
+
+fato_consumo_telecom:
+  - FK: id_tempo → dim_tempo.id_tempo
+  - FK: id_cliente_unificado → dim_cliente.id_cliente_unificado
+  - FK: id_plano → dim_plano_telecom.id_plano
+
+
+CARDINALIDADE
+==============
+
+dim_tempo (1) ----< (N) fato_vendas
+dim_cliente (1) ----< (N) fato_vendas
+dim_produto (1) ----< (N) fato_vendas
+dim_loja (1) ----< (N) fato_vendas
+dim_regiao (1) ----< (N) fato_vendas
+
+dim_tempo (1) ----< (N) fato_transacoes_bancarias
+dim_cliente (1) ----< (N) fato_transacoes_bancarias
+dim_conta_bancaria (1) ----< (N) fato_transacoes_bancarias
+
+... [mesma padrão para outros fatos]
+
+Nota: Modelo totalmente normalizado em DIMENSÕES
+      (sem redundâncias), com FATOS em granularidade
+      máxima (uma linha por transação/evento)
+
+
+INDICES RECOMENDADOS
+====================
+
+Dimensões (PK só):
+- dim_tempo (id_tempo) - Clustered
+- dim_cliente (id_cliente_unificado) - Clustered
+- dim_produto (id_produto) - Clustered
+- dim_loja (id_loja) - Clustered
+- dim_regiao (id_regiao) - Clustered
+- dim_conta_bancaria (id_conta) - Clustered
+- dim_medico (id_medico) - Clustered
+- dim_instrutor (id_instrutor) - Clustered
+- dim_veiculo (id_veiculo) - Clustered
+- dim_motorista (id_motorista) - Clustered
+- dim_plano_telecom (id_plano) - Clustered
+
+Fatos (FK + Campos Analíticos):
+- fato_vendas: idx_tempo, idx_cliente, idx_produto, idx_loja, idx_margem
+- fato_transacoes_bancarias: idx_tempo, idx_cliente, idx_fraude, idx_risco
+- fato_consultas_saude: idx_tempo, idx_medico, idx_reincidencia
+- fato_inscricoes_educacao: idx_tempo, idx_instrutor, idx_status
+- fato_entregas_logistica: idx_tempo, idx_motorista, idx_atraso
+- fato_consumo_telecom: idx_tempo, idx_churn
+
+
+CONSTRAINTS INTEGRIDADE REFERENCIAL
+====================================
+
+ALTER TABLE fato_vendas ADD CONSTRAINT
+  FK_vendas_tempo FOREIGN KEY (id_tempo) 
+  REFERENCES dim_tempo(id_tempo)
+  ON UPDATE RESTRICT
+  ON DELETE RESTRICT;
+
+ALTER TABLE fato_vendas ADD CONSTRAINT
+  FK_vendas_cliente FOREIGN KEY (id_cliente_unificado)
+  REFERENCES dim_cliente(id_cliente_unificado)
+  ON UPDATE CASCADE
+  ON DELETE SET NULL;
+
+[Aplicar padrão similar para todos os FKs]
+
+---
+Documento: DIAGRAMA_ER.txt
+Data: Dezembro 2024
+Modelo: Star Schema (Estrela)
+Status: Pronto para implementação SQL

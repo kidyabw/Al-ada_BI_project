@@ -1,0 +1,46 @@
+id_loja,nome_loja,cidade,regiao,gerente,data_abertura
+LOJ_001,Alçada Retail - Gouveia,Marco de Canaveses,Sul,Tatiana Lourenço-Fonseca,2021-04-24
+LOJ_002,Alçada Retail - Marco de Canaveses,Vizela,LVT,Melissa Guerreiro,2020-03-14
+LOJ_003,Alçada Retail - Lisboa,Portalegre,Norte,Marco Machado,2017-07-23
+LOJ_004,Alçada Retail - Vila do Conde,Guarda,Sul,Afonso Freitas,2020-04-24
+LOJ_005,Alçada Retail - Ourém,Anadia,Centro,Leonardo Vicente,2025-01-06
+LOJ_006,Alçada Retail - Câmara de Lobos,Ovar,Sul,Jorge do Pereira,2025-11-12
+LOJ_007,Alçada Retail - Alcácer do Sal,Tarouca,LVT,Irina-Irina Amorim,2024-04-10
+LOJ_008,Alçada Retail - Vendas Novas,Montemor-o-Novo,Centro,Leonardo Cunha,2016-09-06
+LOJ_009,Alçada Retail - Maia,Ovar,Centro,Fabiana Andrade,2020-03-18
+LOJ_010,Alçada Retail - Ermesinde,Almeirim,Sul,Kyara Costa,2017-03-22
+LOJ_011,Alçada Retail - Lamego,Tomar,Norte,Clara do Pires,2023-03-20
+LOJ_012,Alçada Retail - Lamego,Guimarães,Sul,Melissa Mota,2025-10-10
+LOJ_013,Alçada Retail - Gondomar,Alcácer do Sal,Norte,Renata Araújo,2025-05-08
+LOJ_014,Alçada Retail - Santa Comba Dão,Lisboa,Sul,Lorena Ramos,2016-05-02
+LOJ_015,Alçada Retail - Alverca do Ribatejo,Sintra,Centro,Bruno Pires,2023-01-03
+LOJ_016,Alçada Retail - Guimarães,Matosinhos,Centro,Andreia Marques,2023-06-25
+LOJ_017,Alçada Retail - Ílhavo,Queluz,Centro,Enzo Torres-Carneiro,2020-03-13
+LOJ_018,Alçada Retail - Paredes,Ovar,Norte,Fábio Henriques,2025-06-20
+LOJ_019,Alçada Retail - Ponta Delgada,Porto Santo,Centro,Paulo Nogueira,2020-11-09
+LOJ_020,Alçada Retail - Mealhada,Santa Cruz,Centro,Lourenço Ferreira,2024-10-01
+LOJ_021,Alçada Retail - Pinhel,Angra do Heroísmo,Sul,Valentim Matias,2022-11-04
+LOJ_022,Alçada Retail - Serpa,Tondela,Centro,Bernardo de Neves,2017-09-09
+LOJ_023,Alçada Retail - Santarém,Penafiel,LVT,Constança Assunção,2019-03-12
+LOJ_024,Alçada Retail - Vila Nova de Famalicão,Santa Maria da Feira,LVT,Kevin de Macedo,2020-02-29
+LOJ_025,Alçada Retail - Torres Vedras,Ovar,Norte,Sofia Neto,2022-01-05
+LOJ_026,Alçada Retail - Amarante,Montemor-o-Novo,LVT,Ana Faria,2022-11-16
+LOJ_027,Alçada Retail - Ílhavo,Mirandela,Norte,Mariana Sá,2023-05-29
+LOJ_028,Alçada Retail - Montemor-o-Novo,Guarda,LVT,Tiago Faria,2024-04-04
+LOJ_029,Alçada Retail - Porto Santo,Praia da Vitória,Centro,Frederico Morais-Araújo,2020-10-26
+LOJ_030,Alçada Retail - Agualva-Cacém,Santa Comba Dão,LVT,Vitória Oliveira,2023-04-03
+LOJ_031,Alçada Retail - Tarouca,Amarante,Norte,André Castro,2020-07-23
+LOJ_032,Alçada Retail - Barreiro,Paredes,LVT,Raquel Baptista,2016-01-22
+LOJ_033,Alçada Retail - Espinho,Matosinhos,LVT,Laura Garcia,2016-10-30
+LOJ_034,Alçada Retail - Silves,Albufeira,Norte,Daniel Antunes-Matos,2016-02-01
+LOJ_035,Alçada Retail - São Mamede de Infesta,Bragança,LVT,Matilde da Vaz,2021-09-24
+LOJ_036,Alçada Retail - Évora,Lagoa,Centro,Luciana Vaz,2019-11-02
+LOJ_037,Alçada Retail - Covilhã,Silves,Centro,Alice Torres,2021-03-12
+LOJ_038,Alçada Retail - Pombal,São João da Madeira,Sul,Eduardo Pereira-Gaspar,2022-06-14
+LOJ_039,Alçada Retail - Fátima,Ílhavo,Centro,Ana Coelho,2021-06-12
+LOJ_040,Alçada Retail - Ponte de Sor,Ourém,Centro,Sara Ferreira,2023-05-30
+LOJ_041,Alçada Retail - Penafiel,Seixal,Sul,Martim Loureiro,2017-10-24
+LOJ_042,Alçada Retail - Moura,Vila Nova de Gaia,Sul,Kevin Baptista,2021-02-05
+LOJ_043,Alçada Retail - Rio Maior,Seia,Centro,Maria Rodrigues,2024-05-28
+LOJ_044,Alçada Retail - Faro,Leiria,Centro,Melissa Pires-Morais,2018-03-23
+LOJ_045,Alçada Retail - Vila Real de Santo António,Amarante,Norte,Paulo de Moreira,2021-11-08

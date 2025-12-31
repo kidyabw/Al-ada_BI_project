@@ -1,0 +1,436 @@
+// ESPECIFICAÇÃO POWER BI - GRUPO ALÇADA
+// Arquivo de referência para desenvolvimento dos dashboards
+// Contém medidas DAX, queries e especificações visuais
+
+// ================================================================
+// CONEXÃO E CARREGAMENTO
+// ================================================================
+
+// Connection String:
+// Server=localhost;Database=alcada_dw;Trusted_Connection=true;
+// Modo: Import (para melhor performance) ou DirectQuery (dados real-time)
+
+// Query SQL para importar dimensões:
+SELECT * FROM dw.dim_tempo WHERE ano >= 2022
+SELECT * FROM dw.dim_cliente
+SELECT * FROM dw.dim_produto
+SELECT * FROM dw.dim_loja
+SELECT * FROM dw.dim_regiao
+SELECT * FROM dw.dim_conta_bancaria
+SELECT * FROM dw.dim_medico
+SELECT * FROM dw.dim_instrutor
+SELECT * FROM dw.dim_veiculo
+SELECT * FROM dw.dim_motorista
+SELECT * FROM dw.dim_plano_telecom
+
+// Query SQL para importar fatos:
+SELECT * FROM dw.fato_vendas WHERE YEAR(data_carga) >= 2022
+SELECT * FROM dw.fato_transacoes_bancarias WHERE YEAR(data_carga) >= 2022
+SELECT * FROM dw.fato_consultas_saude WHERE YEAR(data_carga) >= 2022
+SELECT * FROM dw.fato_inscricoes_educacao WHERE YEAR(data_carga) >= 2022
+SELECT * FROM dw.fato_entregas_logistica WHERE YEAR(data_carga) >= 2022
+SELECT * FROM dw.fato_consumo_telecom WHERE YEAR(data_carga) >= 2022
+
+// ================================================================
+// DASHBOARD 1: FINANCEIRO CONSOLIDADO
+// ================================================================
+
+// Medida: Receita Total Consolidada
+Receita Total = 
+    SUM(fato_vendas[valor_venda_liquido]) +
+    SUM(fato_transacoes_bancarias[valor_transacao]) +
+    SUM(fato_consultas_saude[valor_consulta]) +
+    SUM(fato_inscricoes_educacao[preco_curso]) +
+    SUM(fato_entregas_logistica[valor_frete]) +
+    SUM(fato_consumo_telecom[valor_total])
+
+// Medida: Receita por Negócio
+Receita Retail = SUM(fato_vendas[valor_venda_liquido])
+Receita Banco = SUM(fato_transacoes_bancarias[valor_transacao])
+Receita Saúde = SUM(fato_consultas_saude[valor_consulta])
+Receita Educação = SUM(fato_inscricoes_educacao[preco_curso])
+Receita Logística = SUM(fato_entregas_logistica[valor_frete])
+Receita Telecom = SUM(fato_consumo_telecom[valor_total])
+
+// Medida: Crescimento YoY
+Crescimento YoY % = 
+    VAR MesAtual = MONTH(MAX(dim_tempo[data]))
+    VAR AnoAtual = YEAR(MAX(dim_tempo[data]))
+    VAR AnoPassado = AnoAtual - 1
+    VAR ReceitaAtual = CALCULATE([Receita Total],
+                                 YEAR(dim_tempo[data]) = AnoAtual,
+                                 MONTH(dim_tempo[data]) = MesAtual)
+    VAR ReceitaPassada = CALCULATE([Receita Total],
+                                   YEAR(dim_tempo[data]) = AnoPassado,
+                                   MONTH(dim_tempo[data]) = MesAtual)
+    RETURN DIVIDE(ReceitaAtual - ReceitaPassada, ReceitaPassada, 0) * 100
+
+// Medida: Margem Média
+Margem Média % = AVERAGE(fato_vendas[margem_percentual])
+
+// Gráficos:
+// - Gráfico de Pizza: Receita por Negócio (6 segmentos)
+// - Gráfico de Linha: Evolução diária de receita (12 meses)
+// - Gráfico de Coluna: Comparação YoY por mês
+// - Cartão: Receita Total, Crescimento %, Margem %
+
+// ================================================================
+// DASHBOARD 2: VENDAS RETAIL
+// ================================================================
+
+// Medida: Ticket Médio
+Ticket Médio = AVERAGE(fato_vendas[valor_venda_liquido])
+
+// Medida: Ticket Médio por Loja
+Ticket Médio Loja = 
+    CALCULATE(AVERAGE(fato_vendas[valor_venda_liquido]),
+              ALL(dim_cliente))
+
+// Medida: Quantidade de Vendas
+Quantidade Vendas = COUNT(fato_vendas[id_fato_vendas])
+
+// Medida: Produtos Mais Vendidos
+Produto Mais Vendido = 
+    VAR Top1 = TOPN(1,
+                    SUMMARIZE(fato_vendas, dim_produto[nome_produto], 
+                             "Qtd", SUM(fato_vendas[quantidade_vendida])),
+                    [Qtd])
+    RETURN CALCULATE(SUM(fato_vendas[quantidade_vendida]),
+                     TREATAS(Top1, dim_produto[nome_produto]))
+
+// Medida: Margem Bruta Total
+Margem Bruta = SUM(fato_vendas[margem_bruta])
+
+// Medida: RFM Score (retorna string)
+Segmento RFM = 
+    SWITCH(TRUE(),
+        [r_score] >= 4 && [f_score] >= 4, "Champions",
+        [r_score] >= 3 && [f_score] >= 3, "Loyal",
+        [r_score] >= 4, "Recent",
+        "At Risk")
+
+// Gráficos:
+// - Mapa: Lojas com bubble size = Ticket Médio
+// - Gráfico de Barras: Top 10 Produtos (por quantidade)
+// - Pizza: Margem por Categoria
+// - Scatter: Recência vs Frequência (RFM)
+// - Tabela: Lojas com Ticket, Quantidade, Margem %
+// - KPI Cards: Ticket Médio, Margem %, Lojas Ativas
+
+// ================================================================
+// DASHBOARD 3: BANCÁRIO
+// ================================================================
+
+// Medida: Volume de Transações
+Volume Transações = COUNT(fato_transacoes_bancarias[id_fato_transacao])
+
+// Medida: Taxa de Fraude
+Taxa Fraude % = 
+    DIVIDE(
+        CALCULATE(COUNT(fato_transacoes_bancarias[id_fato_transacao]),
+                  fato_transacoes_bancarias[score_risco_fraude] >= 50),
+        COUNT(fato_transacoes_bancarias[id_fato_transacao]),
+        0) * 100
+
+// Medida: Transações Suspeitas
+Transações Suspeitas = 
+    CALCULATE(COUNT(fato_transacoes_bancarias[id_fato_transacao]),
+              fato_transacoes_bancarias[eh_suspeita_fraude] = TRUE())
+
+// Medida: Score de Risco Médio
+Score Risco Médio = AVERAGE(fato_transacoes_bancarias[score_risco_fraude])
+
+// Medida: Total de Depósitos
+Total Depósitos = 
+    CALCULATE(SUM(fato_transacoes_bancarias[valor_transacao]),
+              fato_transacoes_bancarias[tipo_transacao] = "Depósito")
+
+// Medida: Total de Levantamentos
+Total Levantamentos = 
+    CALCULATE(SUM(fato_transacoes_bancarias[valor_transacao]),
+              fato_transacoes_bancarias[tipo_transacao] = "Levantamento")
+
+// Medida: Saldo Médio por Conta
+Saldo Médio = AVERAGE(fato_transacoes_bancarias[saldo_depois])
+
+// Gráficos:
+// - Barras: Transações Normais vs Suspeitas
+// - Gauge: Score de Risco (0-100)
+// - Área: Evolução Depósitos/Levantamentos (mensal)
+// - Pie Chart: Distribuição de Risco (Baixo/Médio/Alto)
+// - Tabela: Contas com mais transações suspeitas
+// - Cartão: Volume, Taxa Fraude %, Score Médio
+
+// ================================================================
+// DASHBOARD 4: SAÚDE
+// ================================================================
+
+// Medida: Total de Consultas
+Total Consultas = COUNT(fato_consultas_saude[id_fato_consulta])
+
+// Medida: Tempo Médio de Espera
+Tempo Médio Espera = AVERAGE(fato_consultas_saude[tempo_espera_minutos])
+
+// Medida: Pacientes Únicos
+Pacientes Únicos = DISTINCTCOUNT(dim_cliente[id_cliente_unificado])
+
+// Medida: Taxa Reincidência
+Taxa Reincidência % = 
+    DIVIDE(
+        CALCULATE(COUNT(fato_consultas_saude[id_fato_consulta]),
+                  fato_consultas_saude[reincidencia_paciente] = TRUE()),
+        COUNT(fato_consultas_saude[id_fato_consulta]),
+        0) * 100
+
+// Medida: Especialidade com Maior Espera
+Especialidade Alto Risco = 
+    VAR MaxEspera = MAXX(
+        SUMMARIZE(fato_consultas_saude, dim_medico[especialidade],
+                 "Espera", AVERAGE(fato_consultas_saude[tempo_espera_minutos])),
+        [Espera])
+    RETURN CALCULATE(VALUES(dim_medico[especialidade]),
+                     CALCULATE(AVERAGE(fato_consultas_saude[tempo_espera_minutos])) = MaxEspera)
+
+// Medida: Horário de Pico
+Horário Pico = 
+    VAR HoraBuscado = HOUR(NOW())
+    RETURN CALCULATE(
+        COUNT(fato_consultas_saude[id_fato_consulta]),
+        HOUR(fato_consultas_saude[hora_consulta]) = HoraBuscado)
+
+// Gráficos:
+// - Barras Horizontal: Tempo Espera por Especialidade
+// - Heatmap: Horários × Especialidades (densidade)
+// - Mapa: Volume de Consultas por Unidade
+// - Gauge: Taxa Reincidência (%)
+// - Tabela: Médicos com performance (consultas, avaliação)
+// - Cartão: Total Consultas, Tempo Médio, Pacientes
+
+// ================================================================
+// DASHBOARD 5: EDUCACIONAL
+// ================================================================
+
+// Medida: Taxa de Conclusão
+Taxa Conclusão % = 
+    DIVIDE(
+        CALCULATE(COUNT(fato_inscricoes_educacao[id_fato_inscricao]),
+                  fato_inscricoes_educacao[status_inscricao] = "Concluída"),
+        COUNT(fato_inscricoes_educacao[id_fato_inscricao]),
+        0) * 100
+
+// Medida: Nota Média
+Nota Média = AVERAGE(fato_inscricoes_educacao[nota_final])
+
+// Medida: Alunos Ativos
+Alunos Ativos = 
+    DISTINCTCOUNT(dim_cliente[id_cliente_unificado],
+                  fato_inscricoes_educacao[status_inscricao] = "Ativa")
+
+// Medida: Avaliação Média de Instrutores
+Avaliação Média Instrutores = AVERAGE(fato_inscricoes_educacao[avaliacao_instrutor])
+
+// Medida: Receita por Curso
+Receita Curso = 
+    CALCULATE(SUM(fato_inscricoes_educacao[preco_curso]),
+              ALL(dim_instrutor))
+
+// Medida: Engajamento por Faixa Etária
+Engajamento Etário = 
+    DIVIDE(
+        CALCULATE(COUNTIF(fato_inscricoes_educacao[status_inscricao], "Concluída")),
+        COUNTA(fato_inscricoes_educacao[id_fato_inscricao]),
+        0) * 100
+
+// Gráficos:
+// - Barras Horizontal: Taxa Conclusão por Curso
+// - Scatter: Nota vs Avaliação Instrutor (bolha por faixa etária)
+// - Estrelas: Avaliação de Instrutores
+// - Pizza: Receita por Formação/Categoria
+// - Tabela: Cursos com Taxa, Alunos, Nota Média
+// - Cartão: Taxa Conclusão %, Nota Média, Alunos Ativos
+
+// ================================================================
+// DASHBOARD 6: LOGÍSTICA
+// ================================================================
+
+// Medida: Total de Entregas
+Total Entregas = COUNT(fato_entregas_logistica[id_fato_entrega])
+
+// Medida: Taxa de Atraso
+Taxa Atraso % = 
+    DIVIDE(
+        CALCULATE(COUNT(fato_entregas_logistica[id_fato_entrega]),
+                  fato_entregas_logistica[eh_atrasada] = TRUE()),
+        COUNT(fato_entregas_logistica[id_fato_entrega]),
+        0) * 100
+
+// Medida: Distância Média
+Distância Média = AVERAGE(fato_entregas_logistica[distancia_km])
+
+// Medida: KPI Eficiência
+KPI Eficiência = AVERAGE(fato_entregas_logistica[kpi_eficiencia_motorista])
+
+// Medida: Atraso Médio Dias
+Atraso Médio = AVERAGE(fato_entregas_logistica[dias_atraso])
+
+// Medida: Motorista com Maior Atraso
+Motorista Problema = 
+    VAR MaxAtraso = MAXX(
+        SUMMARIZE(fato_entregas_logistica, dim_motorista[nome_motorista],
+                 "Atraso", AVERAGE(fato_entregas_logistica[dias_atraso])),
+        [Atraso])
+    RETURN CALCULATE(VALUES(dim_motorista[nome_motorista]),
+                     CALCULATE(AVERAGE(fato_entregas_logistica[dias_atraso])) = MaxAtraso)
+
+// Gráficos:
+// - Barras com Threshold: Atraso por Motorista (vermelho se >2 dias)
+// - Mapa: Trajetos das rotas (linha do ponto A para B)
+// - Gauge: KPI Eficiência (%) com target 95%
+// - Tabela: Top 10 Rotas Ineficientes
+// - Scatter: Distância vs Dias Atraso
+// - Cartão: Total Entregas, Taxa Atraso %, Distância Média
+
+// ================================================================
+// DASHBOARD 7: TELECOM
+// ================================================================
+
+// Medida: GB Total Consumido
+GB Consumido = SUM(fato_consumo_telecom[gb_consumido])
+
+// Medida: Taxa Churn Alto
+Taxa Churn Alto % = 
+    DIVIDE(
+        CALCULATE(COUNT(fato_consumo_telecom[id_fato_consumo]),
+                  fato_consumo_telecom[propensao_churn] >= 60),
+        COUNT(fato_consumo_telecom[id_fato_consumo]),
+        0) * 100
+
+// Medida: Clientes com Churn Alto
+Clientes Churn Alto = 
+    CALCULATE(DISTINCTCOUNT(dim_cliente[id_cliente_unificado]),
+              fato_consumo_telecom[propensao_churn] >= 60)
+
+// Medida: Receita Telecom
+Receita Telecom = SUM(fato_consumo_telecom[valor_total])
+
+// Medida: Rentabilidade por Plano
+Rentabilidade Plano = AVERAGE(fato_consumo_telecom[rentabilidade_cliente])
+
+// Medida: Minutos Chamadas
+Minutos Chamadas = SUM(fato_consumo_telecom[duracao_chamadas_minutos])
+
+// Medida: Propensão Churn Média
+Propensão Churn = AVERAGE(fato_consumo_telecom[propensao_churn])
+
+// Gráficos:
+// - Gauge: Propensão a Churn (%) com target 30%
+// - Barras: Consumo de Internet por Plano
+// - Pizza: Tipos de Chamada (Local/Roaming/etc)
+// - Tabela: Planos com Rentabilidade, Clientes, ARPU
+// - Cartão: GB Consumido, Taxa Churn %, Receita, Propensão Churn
+
+// ================================================================
+// FILTROS GLOBAIS
+// ================================================================
+
+// Todos os dashboards devem incluir:
+
+// 1. Slicer Data (dim_tempo):
+//    - Tipo: Relatório de Data
+//    - Intervalo: Últimos 2 anos
+//    - Padrão: Últimos 30 dias
+
+// 2. Slicer Negócio:
+//    - Tipo: Botão com imagens (opcional)
+//    - Valores: Retail, Banco, Saúde, Educação, Logística, Telecom
+
+// 3. Slicer Região:
+//    - Tipo: Dropdown
+//    - Valores: Norte, Centro, Sul, LVT
+
+// 4. Slicer Período (Year/Month/Day):
+//    - Tipo: Árvore hierárquica
+//    - Padrão: Mês atual
+
+// ================================================================
+// FORMATAÇÃO E CORES
+// ================================================================
+
+/*
+Paleta de Cores (por negócio):
+- Retail: #2E86AB (azul)
+- Banco: #A23B72 (roxo)
+- Saúde: #F18F01 (laranja)
+- Educação: #06A77D (verde)
+- Logística: #D62828 (vermelho)
+- Telecom: #004E89 (azul escuro)
+
+Cores Status:
+- Positivo/Bom: #4CAF50 (verde)
+- Neutro/Normal: #2196F3 (azul)
+- Negativo/Alerta: #FF9800 (laranja)
+- Crítico/Erro: #F44336 (vermelho)
+
+Fundo: #FFFFFF (branco)
+Texto Primário: #1A1A1A (preto)
+Texto Secundário: #666666 (cinza)
+*/
+
+// ================================================================
+// RELATÓRIOS E ALERTAS
+// ================================================================
+
+// Configurar alertas (Alertas de Dados):
+// - Taxa de Atraso > 15%
+// - Taxa Fraude > 5%
+// - Taxa Churn > 40%
+// - Ticket Médio < R$50
+// - Tempo Espera Saúde > 60 min
+
+// ================================================================
+// PERFORMANCE E OTIMIZAÇÃO
+// ================================================================
+
+/*
+Recomendações:
+1. Importar apenas dados dos últimos 24 meses
+2. Usar agregações em Power BI (não na fonte)
+3. Comprimir imagens e logos
+4. Usar bookmarks para interatividade
+5. Modo de armazenamento: Dual para dimensões
+6. Atualização: Diária às 22:00 via Power BI Service
+*/
+
+// ================================================================
+// DISPOSIÇÃO RECOMENDADA (Layout)
+// ================================================================
+
+/*
+Dashboard de 1920x1080 pixels, 4 abas:
+
+ABA 1 - FINANCEIRO:
+Top: 3 KPI Cards (Receita, Crescimento %, Margem %)
+Meio: Gráfico de Linha (Evolução) + Pie Chart (por Negócio)
+Baixo: Tabela com detalhe por negócio
+
+ABA 2 - RETAIL:
+Top: 3 KPI Cards (Ticket Médio, Margem %, Lojas Ativas)
+Meio: Mapa + Top 10 Produtos
+Baixo: RFM Scatter + Tabela Lojas
+
+ABA 3 - OPERAÇÕES:
+Grid 2x3 com: Banco, Saúde, Educação, Logística, Telecom
+
+Cada um com KPI + Mini Gráfico
+Clique para ir ao dashboard específico
+
+ABA 4 - MASTERDATA:
+Tabelas: Clientes Unificados, Métricas por segmento
+Análise de integração MDM
+*/
+
+---
+
+Documento: ESPECIFICAÇÃO_DASHBOARDS_DAX.txt
+Data: Dezembro 2024
+Status: Pronto para implementação Power BI
