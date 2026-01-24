@@ -42,9 +42,8 @@ BASE_PATH = os.getenv("ALCADA_BASE_PATH", r"C:\Alcada_BI_Project\01_dados_origem
 DB_CONFIG = {
     'host': os.getenv("ALCADA_DB_HOST", "localhost"),
     'user': os.getenv("ALCADA_DB_USER", "root"),
-    'password': os.getenv("ALCADA_DB_PASSWORD", ""),
+    'password': os.getenv("ALCADA_DB_PASSWORD", "dede2420++//"),
     'database': os.getenv("ALCADA_DB_NAME", "alcada_dw"),
-    'auth_plugin': 'mysql_native_password',
     'raise_on_warnings': True
 }
 BATCH_SIZE = int(os.getenv("ALCADA_BATCH_SIZE", "1000"))
@@ -66,16 +65,16 @@ class MySQLDB:
     def connect(self):
         try:
             self.conn = mysql.connector.connect(**self.cfg)
-            logger.info("✓ Conectado ao MySQL")
+            logger.info(" Conectado ao MySQL")
         except mysql.connector.Error as err:
-            logger.error("✗ Erro conexão MySQL: %s", err)
+            logger.error(" Erro conexão MySQL: %s", err)
             raise
 
     def close(self):
         try:
             if self.conn:
                 self.conn.close()
-                logger.info("✓ Conexão encerrada")
+                logger.info(" Conexão encerrada")
         except Exception:
             pass
 
@@ -90,7 +89,7 @@ class MySQLDB:
                 self.conn.commit()
             return cur
         except Exception as e:
-            logger.exception("✗ Query error: %s\nQuery: %s\nParams: %s", e, query, str(params))
+            logger.exception(" Query error: %s\nQuery: %s\nParams: %s", e, query, str(params))
             self.conn.rollback()
             raise
 
@@ -102,7 +101,7 @@ class MySQLDB:
                 self.conn.commit()
             return cur
         except Exception as e:
-            logger.exception("✗ Executemany error: %s\nQuery: %s", e, query)
+            logger.exception(" Executemany error: %s\nQuery: %s", e, query)
             self.conn.rollback()
             raise
 
@@ -207,7 +206,7 @@ def upsert_dim_cliente(db: MySQLDB, df: pd.DataFrame, natural_key_col='uuid_glob
     cur = db.execute(select_sql, uuids)
     for cliente_id, uuidg in cur.fetchall():
         map_natural_to_id[uuidg] = int(cliente_id)
-    logger.info("✓ upsert_dim_cliente: %d chaves mapeadas", len(map_natural_to_id))
+    logger.info(" upsert_dim_cliente: %d chaves mapeadas", len(map_natural_to_id))
     return map_natural_to_id
 
 def upsert_dim_generic(db: MySQLDB, df: pd.DataFrame, table: str, natural_col: str, insert_cols: list, unique_col: str):
@@ -243,54 +242,114 @@ def upsert_dim_generic(db: MySQLDB, df: pd.DataFrame, table: str, natural_col: s
     select_sql = f"SELECT {pk_col}, {natural_col} FROM {table} WHERE {natural_col} IN ({','.join(['%s']*len(naturals))})"
     cur = db.execute(select_sql, naturals)
     mapping = {nat: int(pk) for pk, nat in cur.fetchall()}
-    logger.info("✓ upsert %s: %d chaves mapeadas", table, len(mapping))
+    logger.info(" upsert %s: %d chaves mapeadas", table, len(mapping))
     return mapping
 
 # ---------- FUNÇÕES DE LOAD DE CADA DOMÍNIO ----------
 def load_retail(db: MySQLDB):
+    import os
+    import pandas as pd
+    from datetime import datetime
+
     retail_path = os.path.join(BASE_PATH, 'retail')
     logger.info("Iniciando load RETAIL desde %s", retail_path)
 
-    # DIM CLIENTE (retail) - arquivo dim_cliente.csv (uuid_global)
+    # =====================================================
+    # FUNÇÃO AUXILIAR: NaN -> NULL (MySQL-safe)
+    # =====================================================
+    def sql_null(v):
+        if pd.isna(v):
+            return None
+        return v
+
+    # =====================================================
+    # DIM CLIENTE
+    # =====================================================
     cliente_file = os.path.join(retail_path, 'dim_cliente.csv')
     if os.path.exists(cliente_file):
-        df_cliente = pd.read_csv(cliente_file, parse_dates=['data_nascimento','data_cadastro'], keep_default_na=False, na_values=[""])
+        df_cliente = pd.read_csv(cliente_file, keep_default_na=False, na_values=[""])
+        for col in ['data_nascimento', 'data_cadastro']:
+            if col in df_cliente.columns:
+                df_cliente[col] = pd.to_datetime(df_cliente[col], errors='coerce')
+            else:
+                df_cliente[col] = pd.NaT
         mapping_cliente = upsert_dim_cliente(db, df_cliente, natural_key_col='uuid_global')
     else:
         mapping_cliente = {}
 
-    # DIM_PRODUTO
+    # =====================================================
+    # DIM PRODUTO
+    # =====================================================
     produto_file = os.path.join(retail_path, 'dim_produto.csv')
     if os.path.exists(produto_file):
         df_produto = pd.read_csv(produto_file, keep_default_na=False, na_values=[""])
-        prod_map = upsert_dim_generic(db, df_produto, table='dim_produto',
-                                     natural_col='codigo_produto',
-                                     insert_cols=['codigo_produto','codigo_ean','nome_produto','categoria','subcategoria','marca','preco_unitario','preco_custo','estoque_atual','status_produto','data_lancamento'],
-                                     unique_col='codigo_produto')
+        if 'data_lancamento' in df_produto.columns:
+            df_produto['data_lancamento'] = pd.to_datetime(df_produto['data_lancamento'], errors='coerce')
+        else:
+            df_produto['data_lancamento'] = pd.NaT
+
+        prod_map = upsert_dim_generic(
+            db,
+            df_produto,
+            table='dim_produto',
+            natural_col='codigo_produto',
+            insert_cols=[
+                'codigo_produto','codigo_ean','nome_produto','categoria','subcategoria',
+                'marca','preco_unitario','preco_custo','estoque_atual',
+                'status_produto','data_lancamento'
+            ],
+            unique_col='codigo_produto'
+        )
     else:
         prod_map = {}
 
-    # DIM_LOJA
+    # =====================================================
+    # DIM LOJA
+    # =====================================================
     loja_file = os.path.join(retail_path, 'dim_loja.csv')
     if os.path.exists(loja_file):
         df_loja = pd.read_csv(loja_file, keep_default_na=False, na_values=[""])
-        loja_map = upsert_dim_generic(db, df_loja, table='dim_loja',
-                                     natural_col='codigo_loja',
-                                     insert_cols=['codigo_loja','nome_loja','nome_fantasia','tipo_loja','formato_loja','endereco','cidade','estado','cep','latitude','longitude','regiao_id','area_m2','capacidade_pdv','numero_funcionarios','gerente_responsavel','telefone_loja','email_loja','status_loja','data_abertura','performance_score'],
-                                     unique_col='codigo_loja')
+        if 'data_abertura' in df_loja.columns:
+            df_loja['data_abertura'] = pd.to_datetime(df_loja['data_abertura'], errors='coerce')
+        else:
+            df_loja['data_abertura'] = pd.NaT
+
+        loja_map = upsert_dim_generic(
+            db,
+            df_loja,
+            table='dim_loja',
+            natural_col='codigo_loja',
+            insert_cols=[
+                'codigo_loja','nome_loja','nome_fantasia','tipo_loja','formato_loja',
+                'endereco','cidade','estado','cep','latitude','longitude',
+                'regiao_id','area_m2','capacidade_pdv','numero_funcionarios',
+                'gerente_responsavel','telefone_loja','email_loja',
+                'status_loja','data_abertura','performance_score'
+            ],
+            unique_col='codigo_loja'
+        )
     else:
         loja_map = {}
 
-    # FATO_VENDAS
+    # =====================================================
+    # FATO VENDAS
+    # =====================================================
     vendas_file = os.path.join(retail_path, 'fato_vendas.csv')
     if not os.path.exists(vendas_file):
-        logger.warning("! fato_vendas.csv não encontrado, pulando RETAIL fatos")
+        logger.warning("fato_vendas.csv não encontrado. RETAIL ignorado.")
         return
 
     logger.info("Carregando fato_vendas desde %s", vendas_file)
-    df_vendas = pd.read_csv(vendas_file, parse_dates=['data_venda','data_entrega_prevista','data_entrega_real','data_criacao'], keep_default_na=False, na_values=[""])
+    df_vendas = pd.read_csv(vendas_file, keep_default_na=False, na_values=[""])
 
-    # resolver tempo_id para cada data_venda (cache)
+    # -------- datas opcionais --------
+    for col in ['data_venda', 'data_entrega_prevista', 'data_entrega_real', 'data_criacao']:
+        if col in df_vendas.columns:
+            df_vendas[col] = pd.to_datetime(df_vendas[col], errors='coerce')
+        else:
+            df_vendas[col] = datetime.now() if col == 'data_criacao' else pd.NaT
+
+    # -------- resolver tempo_id --------
     tempo_cache = {}
     def resolve_tempo(dt):
         if pd.isna(dt):
@@ -300,33 +359,18 @@ def load_retail(db: MySQLDB):
             tempo_cache[d] = get_or_create_tempo(db, d)
         return tempo_cache[d]
 
-    # preparar linhas para insert
-    insert_sql = """
-    INSERT INTO fato_vendas
-      (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
-       desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
-       data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
-    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-    ON DUPLICATE KEY UPDATE
-      preco_total=VALUES(preco_total),
-      valor_liquido=VALUES(valor_liquido),
-      status_venda=VALUES(status_venda)
-    """
+    # =====================================================
+    # PREPARAR LINHAS
+    # =====================================================
     rows = []
+
     for _, r in df_vendas.iterrows():
-        tempo_id = resolve_tempo(r.get('data_venda'))
-        cliente_nat = r.get('cliente_id_natural') or None
-        cliente_sk = mapping_cliente.get(cliente_nat) if cliente_nat else None
-        produto_nat = r.get('produto_codigo')
-        produto_sk = prod_map.get(produto_nat)
-        loja_nat = r.get('loja_codigo')
-        loja_sk = loja_map.get(loja_nat)
         rows.append((
-            r.get('numero_venda'),
-            tempo_id,
-            cliente_sk,
-            produto_sk,
-            loja_sk,
+            sql_null(r.get('numero_venda')),
+            resolve_tempo(r.get('data_venda')),
+            sql_null(mapping_cliente.get(r.get('cliente_id_natural'))),
+            sql_null(prod_map.get(r.get('produto_codigo'))),
+            sql_null(loja_map.get(r.get('loja_codigo'))),
             int(r.get('quantidade') or 0),
             float(r.get('preco_unitario_venda') or 0),
             float(r.get('preco_total') or 0),
@@ -335,20 +379,68 @@ def load_retail(db: MySQLDB):
             float(r.get('valor_liquido') or 0),
             float(r.get('margem_bruta') or 0),
             float(r.get('imposto_cobrado') or 0),
-            r.get('tipo_pagamento'),
-            r.get('status_venda'),
-            r.get('data_entrega_prevista'),
-            r.get('data_entrega_real'),
+            sql_null(r.get('tipo_pagamento')),
+            sql_null(r.get('status_venda')),
+            sql_null(r.get('data_entrega_prevista')),
+            sql_null(r.get('data_entrega_real')),
             float(r.get('custo_frete') or 0),
             int(r.get('devolvido') or 0),
-            r.get('observacoes'),
-            r.get('data_criacao') or datetime.now()
+            sql_null(r.get('observacoes')),
+            sql_null(r.get('data_criacao'))
         ))
+
+    # =====================================================
+    # INSERT EM LOTE
+    # =====================================================
+    insert_sql = """
+    INSERT INTO fato_vendas
+      (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade,
+       preco_unitario_venda, preco_total, desconto_valor, desconto_percentual,
+       valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+       data_entrega_prevista, data_entrega_real, custo_frete, devolvido,
+       observacoes, data_criacao)
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    ON DUPLICATE KEY UPDATE
+        preco_total = VALUES(preco_total),
+        valor_liquido = VALUES(valor_liquido),
+        status_venda = VALUES(status_venda)
+    """
+
     logger.info("Inserindo %d vendas em lote(s) de %d", len(rows), BATCH_SIZE)
     for i in range(0, len(rows), BATCH_SIZE):
-        batch = rows[i:i+BATCH_SIZE]
-        db.executemany(insert_sql, batch, commit=True)
-    logger.info("✓ fato_vendas carregado")
+        db.executemany(insert_sql, rows[i:i+BATCH_SIZE], commit=True)
+
+    logger.info("fato_vendas carregado com sucesso")
+
+
+
+    # -------------------- INSERT --------------------
+    insert_sql = """
+    INSERT INTO fato_vendas (
+        numero_venda, tempo_id, cliente_id, produto_id, loja_id,
+        quantidade, preco_unitario_venda, preco_total,
+        desconto_valor, desconto_percentual, valor_liquido,
+        margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+        data_entrega_prevista, data_entrega_real, custo_frete,
+        devolvido, observacoes, data_criacao
+    )
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    ON DUPLICATE KEY UPDATE
+        preco_total = VALUES(preco_total),
+        valor_liquido = VALUES(valor_liquido),
+        status_venda = VALUES(status_venda)
+    """
+
+    logger.info("Inserindo %d vendas em lote(s) de %d", len(rows), BATCH_SIZE)
+
+    for i in range(0, len(rows), BATCH_SIZE):
+        db.executemany(insert_sql, rows[i:i+BATCH_SIZE], commit=True)
+
+    logger.info("fato_vendas carregado com sucesso")
+
+
+
+
 
 def load_banco(db: MySQLDB):
     path = os.path.join(BASE_PATH, 'banco')
@@ -407,7 +499,7 @@ def load_banco(db: MySQLDB):
         ))
     for i in range(0, len(rows), BATCH_SIZE):
         db.executemany(insert_sql, rows[i:i+BATCH_SIZE], commit=True)
-    logger.info("✓ fato_transacoes_bancarias carregado")
+    logger.info(" fato_transacoes_bancarias carregado")
 
 def load_saude(db: MySQLDB):
     path = os.path.join(BASE_PATH, 'saude')
@@ -469,7 +561,7 @@ def load_saude(db: MySQLDB):
         ))
     for i in range(0, len(rows), BATCH_SIZE):
         db.executemany(insert_sql, rows[i:i+BATCH_SIZE], commit=True)
-    logger.info("✓ fato_consultas_saude carregado")
+    logger.info(" fato_consultas_saude carregado")
 
 def load_educacao(db: MySQLDB):
     path = os.path.join(BASE_PATH, 'educacao')
@@ -536,7 +628,7 @@ def load_educacao(db: MySQLDB):
         ))
     for i in range(0,len(rows),BATCH_SIZE):
         db.executemany(insert_sql, rows[i:i+BATCH_SIZE], commit=True)
-    logger.info("✓ fato_inscricoes_educacao carregado")
+    logger.info(" fato_inscricoes_educacao carregado")
 
 def load_logistica(db: MySQLDB):
     path = os.path.join(BASE_PATH, 'logistica')
@@ -600,7 +692,7 @@ def load_logistica(db: MySQLDB):
         ))
     for i in range(0,len(rows),BATCH_SIZE):
         db.executemany(insert_sql, rows[i:i+BATCH_SIZE], commit=True)
-    logger.info("✓ fato_entregas_logistica carregado")
+    logger.info(" fato_entregas_logistica carregado")
 
 def load_telecom(db: MySQLDB):
     path = os.path.join(BASE_PATH, 'telecom')
@@ -651,7 +743,7 @@ def load_telecom(db: MySQLDB):
         ))
     for i in range(0,len(rows),BATCH_SIZE):
         db.executemany(insert_sql, rows[i:i+BATCH_SIZE], commit=True)
-    logger.info("✓ fato_consumo_telecom carregado")
+    logger.info(" fato_consumo_telecom carregado")
 
 # ---------- MAIN ----------
 def main():
@@ -668,7 +760,7 @@ def main():
         elapsed = time.time() - t0
         logger.info("ETL load concluído em %.1f segundos", elapsed)
     except Exception as e:
-        logger.exception("✗ Erro crítico no ETL load: %s", e)
+        logger.exception(" Erro crítico no ETL load: %s", e)
     finally:
         db.close()
 
