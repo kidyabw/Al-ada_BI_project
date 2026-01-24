@@ -1,0 +1,109 @@
+2026-01-24 00:49:42,861 | INFO |  Conectado ao MySQL
+2026-01-24 00:49:42,862 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:49:42,862 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:49:43,207 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 00:49:43,249 | ERROR |  Executemany error: 1054 (42S22): Unknown column 'nan' in 'field list'
+Query: 
+        INSERT INTO fato_vendas
+          (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+           desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+           data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        ON DUPLICATE KEY UPDATE
+          preco_total=VALUES(preco_total),
+          valor_liquido=VALUES(valor_liquido),
+          status_venda=VALUES(status_venda)
+        
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 00:49:43,255 | ERROR |  Erro crítico no ETL load: 1054 (42S22): Unknown column 'nan' in 'field list'
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 723, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "c:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 397, in load_retail
+    db.executemany("""
+    ~~~~~~~~~~~~~~^^^^
+    INSERT INTO fato_vendas
+    ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+      status_venda=VALUES(status_venda)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, batch, commit=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 00:49:43,262 | INFO |  Conexão encerrada

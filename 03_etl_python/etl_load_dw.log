@@ -1,0 +1,967 @@
+2026-01-23 19:49:03,500 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 19:49:03,500 | WARNING | ! fato_vendas.csv não encontrado, pulando RETAIL fatos
+2026-01-23 19:49:03,501 | INFO | Iniciando load BANCO desde C:\Alcada_BI_Project\01_dados_origem\banco
+2026-01-23 19:49:03,501 | WARNING | ! fato_transacoes_bancarias.csv não encontrado
+2026-01-23 19:49:03,501 | INFO | Iniciando load SAUDE desde C:\Alcada_BI_Project\01_dados_origem\saude
+2026-01-23 19:49:03,501 | WARNING | ! fato_consultas_saude.csv não encontrado
+2026-01-23 19:49:03,501 | INFO | Iniciando load EDUCACAO desde C:\Alcada_BI_Project\01_dados_origem\educacao
+2026-01-23 19:49:03,502 | WARNING | ! fato_inscricoes_educacao.csv não encontrado
+2026-01-23 19:49:03,502 | INFO | Iniciando load LOGISTICA desde C:\Alcada_BI_Project\01_dados_origem\logistica
+2026-01-23 19:49:03,503 | WARNING | ! fato_entregas_logistica.csv não encontrado
+2026-01-23 19:49:03,503 | INFO | Iniciando load TELECOM desde C:\Alcada_BI_Project\01_dados_origem\telecom
+2026-01-23 19:49:03,504 | WARNING | ! fato_consumo_telecom.csv não encontrado
+2026-01-23 19:49:03,504 | INFO | ETL load concluído em 0.2 segundos
+2026-01-23 19:54:35,988 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 19:54:35,989 | WARNING | ! fato_vendas.csv não encontrado, pulando RETAIL fatos
+2026-01-23 19:54:35,989 | INFO | Iniciando load BANCO desde C:\Alcada_BI_Project\01_dados_origem\banco
+2026-01-23 19:54:35,990 | WARNING | ! fato_transacoes_bancarias.csv não encontrado
+2026-01-23 19:54:35,990 | INFO | Iniciando load SAUDE desde C:\Alcada_BI_Project\01_dados_origem\saude
+2026-01-23 19:54:35,990 | WARNING | ! fato_consultas_saude.csv não encontrado
+2026-01-23 19:54:35,991 | INFO | Iniciando load EDUCACAO desde C:\Alcada_BI_Project\01_dados_origem\educacao
+2026-01-23 19:54:35,991 | WARNING | ! fato_inscricoes_educacao.csv não encontrado
+2026-01-23 19:54:35,991 | INFO | Iniciando load LOGISTICA desde C:\Alcada_BI_Project\01_dados_origem\logistica
+2026-01-23 19:54:35,992 | WARNING | ! fato_entregas_logistica.csv não encontrado
+2026-01-23 19:54:35,992 | INFO | Iniciando load TELECOM desde C:\Alcada_BI_Project\01_dados_origem\telecom
+2026-01-23 19:54:35,992 | WARNING | ! fato_consumo_telecom.csv não encontrado
+2026-01-23 19:54:35,993 | INFO | ETL load concluído em 0.1 segundos
+2026-01-23 20:07:07,872 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 20:07:07,873 | WARNING | ! fato_vendas.csv não encontrado, pulando RETAIL fatos
+2026-01-23 20:07:07,873 | INFO | Iniciando load BANCO desde C:\Alcada_BI_Project\01_dados_origem\banco
+2026-01-23 20:07:07,873 | WARNING | ! fato_transacoes_bancarias.csv não encontrado
+2026-01-23 20:07:07,874 | INFO | Iniciando load SAUDE desde C:\Alcada_BI_Project\01_dados_origem\saude
+2026-01-23 20:07:07,874 | WARNING | ! fato_consultas_saude.csv não encontrado
+2026-01-23 20:07:07,874 | INFO | Iniciando load EDUCACAO desde C:\Alcada_BI_Project\01_dados_origem\educacao
+2026-01-23 20:07:07,874 | WARNING | ! fato_inscricoes_educacao.csv não encontrado
+2026-01-23 20:07:07,874 | INFO | Iniciando load LOGISTICA desde C:\Alcada_BI_Project\01_dados_origem\logistica
+2026-01-23 20:07:07,876 | WARNING | ! fato_entregas_logistica.csv não encontrado
+2026-01-23 20:07:07,877 | INFO | Iniciando load TELECOM desde C:\Alcada_BI_Project\01_dados_origem\telecom
+2026-01-23 20:07:07,879 | WARNING | ! fato_consumo_telecom.csv não encontrado
+2026-01-23 20:07:07,880 | INFO | ETL load concluído em 0.1 segundos
+2026-01-23 20:12:51,889 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 20:12:51,889 | WARNING | ! fato_vendas.csv não encontrado, pulando RETAIL fatos
+2026-01-23 20:12:51,890 | INFO | Iniciando load BANCO desde C:\Alcada_BI_Project\01_dados_origem\banco
+2026-01-23 20:12:51,890 | WARNING | ! fato_transacoes_bancarias.csv não encontrado
+2026-01-23 20:12:51,890 | INFO | Iniciando load SAUDE desde C:\Alcada_BI_Project\01_dados_origem\saude
+2026-01-23 20:12:51,891 | WARNING | ! fato_consultas_saude.csv não encontrado
+2026-01-23 20:12:51,891 | INFO | Iniciando load EDUCACAO desde C:\Alcada_BI_Project\01_dados_origem\educacao
+2026-01-23 20:12:51,891 | WARNING | ! fato_inscricoes_educacao.csv não encontrado
+2026-01-23 20:12:51,892 | INFO | Iniciando load LOGISTICA desde C:\Alcada_BI_Project\01_dados_origem\logistica
+2026-01-23 20:12:51,892 | WARNING | ! fato_entregas_logistica.csv não encontrado
+2026-01-23 20:12:51,892 | INFO | Iniciando load TELECOM desde C:\Alcada_BI_Project\01_dados_origem\telecom
+2026-01-23 20:12:51,892 | WARNING | ! fato_consumo_telecom.csv não encontrado
+2026-01-23 20:12:51,893 | INFO | ETL load concluído em 0.1 segundos
+2026-01-23 20:14:48,855 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 20:14:48,855 | WARNING | ! fato_vendas.csv não encontrado, pulando RETAIL fatos
+2026-01-23 20:14:48,856 | INFO | Iniciando load BANCO desde C:\Alcada_BI_Project\01_dados_origem\banco
+2026-01-23 20:14:48,856 | WARNING | ! fato_transacoes_bancarias.csv não encontrado
+2026-01-23 20:14:48,856 | INFO | Iniciando load SAUDE desde C:\Alcada_BI_Project\01_dados_origem\saude
+2026-01-23 20:14:48,856 | WARNING | ! fato_consultas_saude.csv não encontrado
+2026-01-23 20:14:48,856 | INFO | Iniciando load EDUCACAO desde C:\Alcada_BI_Project\01_dados_origem\educacao
+2026-01-23 20:14:48,857 | WARNING | ! fato_inscricoes_educacao.csv não encontrado
+2026-01-23 20:14:48,857 | INFO | Iniciando load LOGISTICA desde C:\Alcada_BI_Project\01_dados_origem\logistica
+2026-01-23 20:14:48,858 | WARNING | ! fato_entregas_logistica.csv não encontrado
+2026-01-23 20:14:48,858 | INFO | Iniciando load TELECOM desde C:\Alcada_BI_Project\01_dados_origem\telecom
+2026-01-23 20:14:48,859 | WARNING | ! fato_consumo_telecom.csv não encontrado
+2026-01-23 20:14:48,859 | INFO | ETL load concluído em 0.1 segundos
+2026-01-23 20:19:26,355 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 20:19:26,357 | WARNING | ! fato_vendas.csv não encontrado, pulando RETAIL fatos
+2026-01-23 20:19:26,357 | INFO | Iniciando load BANCO desde C:\Alcada_BI_Project\01_dados_origem\banco
+2026-01-23 20:19:26,358 | WARNING | ! fato_transacoes_bancarias.csv não encontrado
+2026-01-23 20:19:26,358 | INFO | Iniciando load SAUDE desde C:\Alcada_BI_Project\01_dados_origem\saude
+2026-01-23 20:19:26,358 | WARNING | ! fato_consultas_saude.csv não encontrado
+2026-01-23 20:19:26,359 | INFO | Iniciando load EDUCACAO desde C:\Alcada_BI_Project\01_dados_origem\educacao
+2026-01-23 20:19:26,359 | WARNING | ! fato_inscricoes_educacao.csv não encontrado
+2026-01-23 20:19:26,359 | INFO | Iniciando load LOGISTICA desde C:\Alcada_BI_Project\01_dados_origem\logistica
+2026-01-23 20:19:26,360 | WARNING | ! fato_entregas_logistica.csv não encontrado
+2026-01-23 20:19:26,360 | INFO | Iniciando load TELECOM desde C:\Alcada_BI_Project\01_dados_origem\telecom
+2026-01-23 20:19:26,361 | WARNING | ! fato_consumo_telecom.csv não encontrado
+2026-01-23 20:19:26,361 | INFO | ETL load concluído em 0.1 segundos
+2026-01-23 20:23:17,802 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 20:23:17,802 | WARNING | ! fato_vendas.csv não encontrado, pulando RETAIL fatos
+2026-01-23 20:23:17,802 | INFO | Iniciando load BANCO desde C:\Alcada_BI_Project\01_dados_origem\banco
+2026-01-23 20:23:17,803 | WARNING | ! fato_transacoes_bancarias.csv não encontrado
+2026-01-23 20:23:17,803 | INFO | Iniciando load SAUDE desde C:\Alcada_BI_Project\01_dados_origem\saude
+2026-01-23 20:23:17,803 | WARNING | ! fato_consultas_saude.csv não encontrado
+2026-01-23 20:23:17,804 | INFO | Iniciando load EDUCACAO desde C:\Alcada_BI_Project\01_dados_origem\educacao
+2026-01-23 20:23:17,804 | WARNING | ! fato_inscricoes_educacao.csv não encontrado
+2026-01-23 20:23:17,804 | INFO | Iniciando load LOGISTICA desde C:\Alcada_BI_Project\01_dados_origem\logistica
+2026-01-23 20:23:17,805 | WARNING | ! fato_entregas_logistica.csv não encontrado
+2026-01-23 20:23:17,805 | INFO | Iniciando load TELECOM desde C:\Alcada_BI_Project\01_dados_origem\telecom
+2026-01-23 20:23:17,805 | WARNING | ! fato_consumo_telecom.csv não encontrado
+2026-01-23 20:23:17,806 | INFO | ETL load concluído em 0.1 segundos
+2026-01-23 20:28:34,414 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 20:28:34,415 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-23 20:41:48,064 | INFO | Conectado ao MySQL
+2026-01-23 20:41:48,065 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 20:41:48,065 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-23 20:41:48,072 | ERROR | Erro crítico no ETL load: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 291, in load_retail
+    df_vendas = pd.read_csv(vendas_file, parse_dates=['data_venda','data_entrega_prevista','data_entrega_real','data_criacao'], keep_default_na=False, na_values=[""])
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 161, in __init__
+    self._validate_parse_dates_presence(self.names)  # type: ignore[has-type]
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\base_parser.py", line 243, in _validate_parse_dates_presence
+    raise ValueError(
+        f"Missing column provided to 'parse_dates': '{missing_cols}'"
+    )
+ValueError: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+2026-01-23 20:41:48,079 | INFO | Conexão encerrada
+2026-01-23 23:28:00,057 | INFO | Conectado ao MySQL
+2026-01-23 23:28:00,057 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 23:28:00,058 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-23 23:28:00,079 | ERROR | Erro crítico no ETL load: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 291, in load_retail
+    df_vendas = pd.read_csv(vendas_file, parse_dates=['data_venda','data_entrega_prevista','data_entrega_real','data_criacao'], keep_default_na=False, na_values=[""])
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 161, in __init__
+    self._validate_parse_dates_presence(self.names)  # type: ignore[has-type]
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\base_parser.py", line 243, in _validate_parse_dates_presence
+    raise ValueError(
+        f"Missing column provided to 'parse_dates': '{missing_cols}'"
+    )
+ValueError: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+2026-01-23 23:28:00,144 | INFO | Conexão encerrada
+2026-01-23 23:37:41,295 | INFO | Conectado ao MySQL
+2026-01-23 23:37:41,296 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 23:37:41,296 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-23 23:37:41,303 | ERROR | Erro crítico no ETL load: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 291, in load_retail
+    df_vendas = pd.read_csv(vendas_file, parse_dates=['data_venda','data_entrega_prevista','data_entrega_real','data_criacao'], keep_default_na=False, na_values=[""])
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 161, in __init__
+    self._validate_parse_dates_presence(self.names)  # type: ignore[has-type]
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\base_parser.py", line 243, in _validate_parse_dates_presence
+    raise ValueError(
+        f"Missing column provided to 'parse_dates': '{missing_cols}'"
+    )
+ValueError: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+2026-01-23 23:37:41,310 | INFO | Conexão encerrada
+2026-01-23 23:57:00,970 | INFO | Conectado ao MySQL
+2026-01-23 23:57:00,971 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-23 23:57:00,972 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-23 23:57:00,977 | ERROR | Erro crítico no ETL load: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 291, in load_retail
+    df_vendas = pd.read_csv(vendas_file, parse_dates=['data_venda','data_entrega_prevista','data_entrega_real','data_criacao'], keep_default_na=False, na_values=[""])
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 161, in __init__
+    self._validate_parse_dates_presence(self.names)  # type: ignore[has-type]
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\base_parser.py", line 243, in _validate_parse_dates_presence
+    raise ValueError(
+        f"Missing column provided to 'parse_dates': '{missing_cols}'"
+    )
+ValueError: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+2026-01-23 23:57:00,985 | INFO | Conexão encerrada
+2026-01-24 00:01:43,110 | INFO | Conectado ao MySQL
+2026-01-24 00:01:43,111 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:01:43,111 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:01:43,117 | ERROR | Erro crítico no ETL load: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 291, in load_retail
+    df_vendas = pd.read_csv(vendas_file, parse_dates=['data_venda','data_entrega_prevista','data_entrega_real','data_criacao'], keep_default_na=False, na_values=[""])
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 161, in __init__
+    self._validate_parse_dates_presence(self.names)  # type: ignore[has-type]
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\base_parser.py", line 243, in _validate_parse_dates_presence
+    raise ValueError(
+        f"Missing column provided to 'parse_dates': '{missing_cols}'"
+    )
+ValueError: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+2026-01-24 00:01:43,124 | INFO | Conexão encerrada
+2026-01-24 00:03:29,175 | INFO | Conectado ao MySQL
+2026-01-24 00:03:29,176 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:03:29,176 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:03:29,183 | ERROR | Erro crítico no ETL load: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 291, in load_retail
+    df_vendas = pd.read_csv(vendas_file, parse_dates=['data_venda','data_entrega_prevista','data_entrega_real','data_criacao'], keep_default_na=False, na_values=[""])
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 161, in __init__
+    self._validate_parse_dates_presence(self.names)  # type: ignore[has-type]
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\base_parser.py", line 243, in _validate_parse_dates_presence
+    raise ValueError(
+        f"Missing column provided to 'parse_dates': '{missing_cols}'"
+    )
+ValueError: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+2026-01-24 00:03:29,190 | INFO | Conexão encerrada
+2026-01-24 00:07:23,878 | INFO | Conectado ao MySQL
+2026-01-24 00:07:23,878 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:07:23,879 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:07:23,884 | ERROR | Erro crítico no ETL load: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 291, in load_retail
+    df_vendas = pd.read_csv(vendas_file, parse_dates=['data_venda','data_entrega_prevista','data_entrega_real','data_criacao'], keep_default_na=False, na_values=[""])
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 161, in __init__
+    self._validate_parse_dates_presence(self.names)  # type: ignore[has-type]
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\io\parsers\base_parser.py", line 243, in _validate_parse_dates_presence
+    raise ValueError(
+        f"Missing column provided to 'parse_dates': '{missing_cols}'"
+    )
+ValueError: Missing column provided to 'parse_dates': 'data_criacao, data_entrega_prevista, data_entrega_real'
+2026-01-24 00:07:23,891 | INFO | Conexão encerrada
+2026-01-24 00:32:04,288 | INFO | Conectado ao MySQL
+2026-01-24 00:32:04,288 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:32:04,289 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:32:04,852 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 00:32:04,853 | ERROR | Executemany error: Failed executing the operation; Not all parameters were used in the SQL statement
+Query: 
+    INSERT INTO fato_vendas
+      (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+       desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+       data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    ON DUPLICATE KEY UPDATE
+      preco_total=VALUES(preco_total),
+      valor_liquido=VALUES(valor_liquido),
+      status_venda=VALUES(status_venda)
+    
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 100, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 470, in executemany
+    stmt = self._batch_insert(operation, seq_params)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 424, in _batch_insert
+    raise InterfaceError(f"Failed executing the operation; {err}") from None
+mysql.connector.errors.InterfaceError: Failed executing the operation; Not all parameters were used in the SQL statement
+2026-01-24 00:32:04,887 | ERROR | Erro crítico no ETL load: Failed executing the operation; Not all parameters were used in the SQL statement
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 350, in load_retail
+    db.executemany(insert_sql, batch, commit=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 100, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 470, in executemany
+    stmt = self._batch_insert(operation, seq_params)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 424, in _batch_insert
+    raise InterfaceError(f"Failed executing the operation; {err}") from None
+mysql.connector.errors.InterfaceError: Failed executing the operation; Not all parameters were used in the SQL statement
+2026-01-24 00:32:04,892 | INFO | Conexão encerrada
+2026-01-24 00:38:44,038 | INFO | Conectado ao MySQL
+2026-01-24 00:38:44,039 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:38:44,039 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:38:44,379 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 00:38:44,380 | ERROR | Executemany error: Failed executing the operation; Not all parameters were used in the SQL statement
+Query: 
+    INSERT INTO fato_vendas
+      (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+       desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+       data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    ON DUPLICATE KEY UPDATE
+      preco_total=VALUES(preco_total),
+      valor_liquido=VALUES(valor_liquido),
+      status_venda=VALUES(status_venda)
+    
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 100, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 470, in executemany
+    stmt = self._batch_insert(operation, seq_params)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 424, in _batch_insert
+    raise InterfaceError(f"Failed executing the operation; {err}") from None
+mysql.connector.errors.InterfaceError: Failed executing the operation; Not all parameters were used in the SQL statement
+2026-01-24 00:38:44,383 | ERROR | Erro crítico no ETL load: Failed executing the operation; Not all parameters were used in the SQL statement
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 350, in load_retail
+    db.executemany(insert_sql, batch, commit=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 100, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 470, in executemany
+    stmt = self._batch_insert(operation, seq_params)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 424, in _batch_insert
+    raise InterfaceError(f"Failed executing the operation; {err}") from None
+mysql.connector.errors.InterfaceError: Failed executing the operation; Not all parameters were used in the SQL statement
+2026-01-24 00:38:44,387 | INFO | Conexão encerrada
+2026-01-24 00:39:34,912 | INFO | Conectado ao MySQL
+2026-01-24 00:39:34,913 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:39:34,913 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:39:35,183 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 00:39:35,183 | ERROR | Executemany error: Failed executing the operation; Not all parameters were used in the SQL statement
+Query: 
+    INSERT INTO fato_vendas
+      (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+       desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+       data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    ON DUPLICATE KEY UPDATE
+      preco_total=VALUES(preco_total),
+      valor_liquido=VALUES(valor_liquido),
+      status_venda=VALUES(status_venda)
+    
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 100, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 470, in executemany
+    stmt = self._batch_insert(operation, seq_params)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 424, in _batch_insert
+    raise InterfaceError(f"Failed executing the operation; {err}") from None
+mysql.connector.errors.InterfaceError: Failed executing the operation; Not all parameters were used in the SQL statement
+2026-01-24 00:39:35,187 | ERROR | Erro crítico no ETL load: Failed executing the operation; Not all parameters were used in the SQL statement
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 662, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 350, in load_retail
+    db.executemany(insert_sql, batch, commit=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 100, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 470, in executemany
+    stmt = self._batch_insert(operation, seq_params)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 424, in _batch_insert
+    raise InterfaceError(f"Failed executing the operation; {err}") from None
+mysql.connector.errors.InterfaceError: Failed executing the operation; Not all parameters were used in the SQL statement
+2026-01-24 00:39:35,191 | INFO | Conexão encerrada
+2026-01-24 00:48:31,932 | INFO |  Conectado ao MySQL
+2026-01-24 00:48:31,933 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:48:31,934 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:48:32,244 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 00:48:32,294 | ERROR |  Executemany error: 1054 (42S22): Unknown column 'nan' in 'field list'
+Query: 
+        INSERT INTO fato_vendas
+          (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+           desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+           data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        ON DUPLICATE KEY UPDATE
+          preco_total=VALUES(preco_total),
+          valor_liquido=VALUES(valor_liquido),
+          status_venda=VALUES(status_venda)
+        
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 00:48:32,371 | ERROR |  Erro crítico no ETL load: 1054 (42S22): Unknown column 'nan' in 'field list'
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 723, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 397, in load_retail
+    db.executemany("""
+    ~~~~~~~~~~~~~~^^^^
+    INSERT INTO fato_vendas
+    ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+      status_venda=VALUES(status_venda)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, batch, commit=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 00:48:32,395 | INFO |  Conexão encerrada
+2026-01-24 00:58:19,831 | INFO |  Conectado ao MySQL
+2026-01-24 00:58:19,831 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 00:58:19,832 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 00:58:20,125 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 00:58:20,168 | ERROR |  Executemany error: 1054 (42S22): Unknown column 'nan' in 'field list'
+Query: 
+        INSERT INTO fato_vendas
+          (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+           desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+           data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        ON DUPLICATE KEY UPDATE
+          preco_total=VALUES(preco_total),
+          valor_liquido=VALUES(valor_liquido),
+          status_venda=VALUES(status_venda)
+        
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 00:58:20,174 | ERROR |  Erro crítico no ETL load: 1054 (42S22): Unknown column 'nan' in 'field list'
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 723, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 397, in load_retail
+    db.executemany("""
+    ~~~~~~~~~~~~~~^^^^
+    INSERT INTO fato_vendas
+    ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+      status_venda=VALUES(status_venda)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, batch, commit=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 00:58:20,181 | INFO |  Conexão encerrada
+2026-01-24 01:11:20,901 | INFO |  Conectado ao MySQL
+2026-01-24 01:11:20,901 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 01:11:20,902 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 01:11:21,174 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 01:11:21,217 | ERROR |  Executemany error: 1054 (42S22): Unknown column 'nan' in 'field list'
+Query: 
+        INSERT INTO fato_vendas
+          (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+           desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+           data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        ON DUPLICATE KEY UPDATE
+          preco_total=VALUES(preco_total),
+          valor_liquido=VALUES(valor_liquido),
+          status_venda=VALUES(status_venda)
+        
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 01:11:21,224 | ERROR |  Erro crítico no ETL load: 1054 (42S22): Unknown column 'nan' in 'field list'
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 723, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 397, in load_retail
+    db.executemany("""
+    ~~~~~~~~~~~~~~^^^^
+    INSERT INTO fato_vendas
+    ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+      status_venda=VALUES(status_venda)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, batch, commit=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 01:11:21,230 | INFO |  Conexão encerrada
+2026-01-24 01:17:45,899 | INFO |  Conectado ao MySQL
+2026-01-24 01:17:45,900 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 01:17:45,900 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 01:17:46,178 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 01:17:46,223 | ERROR |  Executemany error: 1054 (42S22): Unknown column 'nan' in 'field list'
+Query: 
+        INSERT INTO fato_vendas
+          (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+           desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+           data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        ON DUPLICATE KEY UPDATE
+          preco_total=VALUES(preco_total),
+          valor_liquido=VALUES(valor_liquido),
+          status_venda=VALUES(status_venda)
+        
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 01:17:46,230 | ERROR |  Erro crítico no ETL load: 1054 (42S22): Unknown column 'nan' in 'field list'
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 723, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 397, in load_retail
+    db.executemany("""
+    ~~~~~~~~~~~~~~^^^^
+    INSERT INTO fato_vendas
+    ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+      status_venda=VALUES(status_venda)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, batch, commit=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 01:17:46,238 | INFO |  Conexão encerrada
+2026-01-24 01:21:16,551 | INFO |  Conectado ao MySQL
+2026-01-24 01:21:16,551 | INFO | Iniciando load RETAIL desde C:\Alcada_BI_Project\01_dados_origem\retail
+2026-01-24 01:21:16,552 | INFO | Carregando fato_vendas desde C:\Alcada_BI_Project\01_dados_origem\retail\fato_vendas.csv
+2026-01-24 01:21:16,821 | INFO | Inserindo 1000 vendas em lote(s) de 1000
+2026-01-24 01:21:16,865 | ERROR |  Executemany error: 1054 (42S22): Unknown column 'nan' in 'field list'
+Query: 
+        INSERT INTO fato_vendas
+          (numero_venda, tempo_id, cliente_id, produto_id, loja_id, quantidade, preco_unitario_venda, preco_total,
+           desconto_valor, desconto_percentual, valor_liquido, margem_bruta, imposto_cobrado, tipo_pagamento, status_venda,
+           data_entrega_prevista, data_entrega_real, custo_frete, devolvido, observacoes, data_criacao)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        ON DUPLICATE KEY UPDATE
+          preco_total=VALUES(preco_total),
+          valor_liquido=VALUES(valor_liquido),
+          status_venda=VALUES(status_venda)
+        
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 01:21:16,871 | ERROR |  Erro crítico no ETL load: 1054 (42S22): Unknown column 'nan' in 'field list'
+Traceback (most recent call last):
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Unknown column 'nan' in 'field list'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 723, in main
+    load_retail(db)
+    ~~~~~~~~~~~^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 397, in load_retail
+    db.executemany("""
+    ~~~~~~~~~~~~~~^^^^
+    INSERT INTO fato_vendas
+    ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+      status_venda=VALUES(status_venda)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, batch, commit=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Alcada_BI_Project\03_etl_python\02_etl_pipeline.py", line 99, in executemany
+    cur.executemany(query, seq_of_params)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\Francis Diamo\AppData\Local\Programs\Python\Python314\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'nan' in 'field list'
+2026-01-24 01:21:16,879 | INFO |  Conexão encerrada
